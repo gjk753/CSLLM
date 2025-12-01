@@ -1,0 +1,34 @@
+{
+  "bace": {
+    "title": "BACE1 Inhibition Potential Analysis",
+    "prompt": "Given the molecular structure: {molecule}, provide a detailed analysis of its potential as a BACE1 (β-secretase 1) inhibitor. Evaluate structural motifs relevant to BACE1 binding, including hydrogen bond donors/acceptors, aromatic moieties, and cationic centers. Discuss predicted interactions with the catalytic dyad (Asp32/Asp228), molecular electrostatic potential, polarity, and the influence of lipophilicity, molecular size, and rigidity on binding affinity. Identify any structural liabilities that may reduce specificity or potency."
+  },
+  "bbbp": {
+    "title": "Blood–Brain Barrier Penetration Assessment",
+    "prompt": "Given the molecular structure: {molecule}, analyze its potential to penetrate the blood–brain barrier (BBB). Evaluate physicochemical parameters such as LogP, molecular weight, polar surface area, pKa, and hydrogen bonding. Assess likelihood of passive diffusion, possible transporter interactions, and risks of efflux (e.g., P-gp substrate potential). Discuss how molecular flexibility, aromaticity, and pharmacokinetic properties may impact CNS exposure."
+  },
+  "clintox": {
+    "title": "Clinical Toxicity Risk Evaluation",
+    "prompt": "Given the molecular structure: {molecule}, analyze its potential clinical toxicity profile. Identify structural alerts associated with hepatotoxicity, cardiotoxicity (including hERG liability), genotoxicity, and other toxicities. Evaluate the potential for reactive metabolite formation, off-target interactions, and pharmacokinetic factors (e.g., clearance, accumulation) that may impact systemic toxicity."
+  },
+  "esol": {
+    "title": "Aqueous Solubility (ESOL) Analysis",
+    "prompt": "Given the molecular structure: {molecule}, analyze its aqueous solubility, considering physicochemical determinants such as polarity, hydrogen bonding capacity, molecular size, and lipophilicity. Discuss functional groups contributing to solubility, potential formulation challenges, and how solubility may affect oral absorption. Consider salt formation potential when relevant."
+  },
+  "freesolv": {
+    "title": "Hydration Free Energy Evaluation",
+    "prompt": "Given the molecular structure: {molecule}, analyze its hydration free energy with emphasis on thermodynamic stability in water. Discuss the contributions of polar functionalities, hydrophobic surface area, and solute–solvent interactions. Explain how hydration free energy influences solubility, membrane partitioning, and overall bioavailability."
+  },
+  "lipo": {
+    "title": "Lipophilicity and LogP/LogD Profile",
+    "prompt": "Given the molecular structure: {molecule}, analyze its lipophilicity profile, focusing on structural determinants of LogP/LogD such as aromatic systems, alkyl chains, and heteroatoms. Discuss how lipophilicity influences membrane permeability, tissue distribution, oral absorption, metabolic stability, and nonspecific binding. Address the overall balance between solubility and permeability."
+  },
+  "sider": {
+    "title": "Pharmacological and Adverse Reaction Analysis",
+    "prompt": "Given the molecular structure: {molecule}, provide a pharmaceutical analysis including predicted pharmacodynamic behavior, receptor interaction trends, and pharmacokinetic properties such as absorption, distribution, metabolism, and clearance. Analyze potential adverse drug reactions based on structural motifs, similarity to known drug classes, and mechanistic hypotheses for side effects."
+  },
+  "tox21": {
+    "title": "Toxicological Mechanism Profiling",
+    "prompt": "Given the molecular structure: {molecule}, analyze its toxicological profile with emphasis on key toxicity pathways (e.g., AhR, AR, ER activation or inhibition, mitochondrial dysfunction, oxidative stress). Identify structural toxicophores, evaluate the potential for bioactivation to electrophilic species, and consider how physicochemical and metabolic properties may influence overall toxicity."
+  }
+}
