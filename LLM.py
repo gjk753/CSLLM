@@ -7,15 +7,11 @@ from tqdm.auto import tqdm
 
 class LocalLlama2:
     def __init__(self, model_path=""):
-        """Initialize model"""
-        # Load tokenizer
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_path,
             legacy=True
         )
         self._ensure_pad_token(model_path)
-
-        # Load model
         self.model = AutoModelForCausalLM.from_pretrained(
             model_path,
             local_files_only=True,
@@ -27,7 +23,6 @@ class LocalLlama2:
         print("Model loaded successfully, ready to process data.")
     
     def _ensure_pad_token(self, model_path):
-        """Ensure pad token exists"""
         if self.tokenizer.pad_token is None:
             self.tokenizer.add_special_tokens({'pad_token': '[PAD]'})
             try:
@@ -85,22 +80,20 @@ class LocalLlama2:
 
                 output_path = os.path.join(output_folder, os.path.basename(csv_file))
 
-                # Open file and write header
                 with open(output_path, mode="w", newline="", encoding="utf-8") as f:
                     f.write("prompt,response\n")  # Manually write CSV header
 
-                # Generate responses line by line and append to file
                 for prompt in tqdm(df['prompt'], desc=f"Processing {os.path.basename(csv_file)}", leave=False):
                     response = self.generate_responses([prompt], batch_size=1, max_new_tokens=max_new_tokens)[0]  # Generate one by one
 
-                    # Append to file
                     with open(output_path, mode="a", newline="", encoding="utf-8") as f:
                         f.write(f'"{prompt}","{response}"\n')  # Avoid line break conflicts, ensure correct format
 
-                    print(f"✅ Saved: {prompt} -> {response}")
+                    print(f"Saved: {prompt} -> {response}")
 
-                print(f"🎉 Processing completed, results saved to {output_path}")
+                print(f"Processing completed, results saved to {output_path}")
 
             except Exception as e:
-                print(f"❌ Failed to process file {csv_file}: {str(e)}")
+                print(f"Failed to process file {csv_file}: {str(e)}")
+
 
